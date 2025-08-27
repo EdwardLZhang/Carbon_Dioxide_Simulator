@@ -1,0 +1,82 @@
+#box {
+  /* border: 1px black solid; */
+  display:table;
+  border-collapse:collapse;
+  float:right;
+  margin: 0 20pt;
+}
+.row {
+  display: table-row;
+}
+/* .grid {
+  border: 1px black solid;
+} */
+.gridBox {
+  /* width: 50px; */
+  /* height: 50px; */
+  /* border: 1px solid black; */
+  display: table-cell;
+  /* padding:10%; */
+  /* margin-top:0;
+  margin-bottom:0; */
+  background-color: #75d354;
+}
+.hangingIndent {
+  padding-left: 22px;
+  text-indent: -22px;
+}
+.hangingIndent a {
+  font-style:italic;
+}
+#inventory {
+  display: none;
+  background-color: brown;
+  color: white;
+  padding: 5pt;
+  font-size: 20pt;
+  font-family: sans-serif;
+}
+#inventory img {
+  height: 30pt;
+  width: 30pt;
+}
+.gridBox img {
+  height: 80%;
+  width: 80%;
+  margin: 10% 7% 0 7%;
+}
+header, footer {
+  text-align: center;
+  padding: 1em;
+  color: white;
+  background-color: green;
+}
+header a, footer a {
+  color: white;
+}
+header a:hover, footer a:hover {
+  color: blue;
+}
+.bigLink {
+  font-size:16pt;
+  font-weight:bold;
+}
+#guide {
+  margin-right: 20px;
+}
+#sim {
+  font-size: 15pt;
+  font-family:sans-serif;
+}
+#co2ppm, #globalTemp, #bodyTemp, #hungerBar, #time, #day {
+  font-size: 25pt;
+}
+#sim strong {
+  background-color: blue;
+  color: white;
+}
+#back {
+  font-size: 20pt;
+  font-weight:bold;
+  background-color: khaki;
+}

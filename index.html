@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Index</title>
+    <link rel="stylesheet" href="CCBFinal.css">
+    <script type="text/javascript" src="headerFooter.js">
+
+    </script>
+    <link rel="icon" href="Assets/Tree4.png">
+  </head>
+  <body>
+    <header>
+
+    </header>
+    <h1>Climate Change Biology Final</h1>
+    <h2>Made by Edward Zhang</h2>
+    <p><strong>Research Question:</strong> Climate change is something that gets
+       mentioned quite often, but its effects are slow compared to the short human
+       lifespan, and sometimes people think that they individually do not contribute
+       that much to climate change. In this simulation, I present a scenario in
+       which actions have noticeable consequences, and it's up to the player to stop their
+       little world from burning.</p>
+    <p><strong>Goal:</strong> Through this simple game, I hope to show the general
+       public that through a series of intelligent, emissions-conscious decisions,
+       the habitability of Earth can be preserved, and global warming can be stopped.</p>
+    <h3>Development</h3>
+    <p>The player's objective in the game is simple: get carbon dioxide levels down to 280 ppm (pre-industrial levels).
+    To achieve this, the player, of course, has to stay alive that long. For simplicity,
+    the player is the only animal, with the only other organisms being trees and wheat.
+    Both plant types sequester carbon dioxide, but trees sequester it better. Also,
+    trees provide wood for fire, which is needed to stay alive. However, there is also a temperature
+    variable; if the temperature gets too high, the player loses. The player also has a hunger
+    meter; if that falls too low, the player loses. The player must balance food production,
+    tree hugging, and resource management in order to win.</p>
+    <p>Executing this properly requires a delicate balance of variables and formulas.
+    Of course, the poster children of this simulation are CO<sub>2</sub> concentration
+    and temperature. Thus one of the most important parts of the simulation is relating
+    the one to the other.</p>
+    <p>According to Ellis (2013), &#916;T = 1.66 ln(C/C<sub>0</sub>). This means that the
+    change in temperature in degrees Celsius is equal to 1.66 times the natural log of the
+    ratio of new CO<sub>2</sub> concentration to initial CO<sub>2</sub> concentration.
+    Given a current global average temperature of 13.9 degrees Celsius (Stein & Sharp 2022), the temperature
+    at any point during the simulation can be calculated as
+    T = T<sub>0</sub> + 1.66 ln(C/C<sub>0</sub>), where T<sub>0</sub> = 13.9 &deg;C.</p>
+    <p>But the temperature on a smaller scale isn't going to be equal to the global average.
+    Instead, local temperature depends on the time of day and the time of year.
+    For simplicity, I will model daily and yearly changes in terms of sinusoids.
+    Estimating January 1st as the coldest day of the year, and taking the length of the year
+    to be 365 days, we have T = T<sub>avg</sub> - Acos(2&pi;D/365), where D is the number of days
+    after January 1st, and A is the amplitude of the function, i.e. one half the difference
+    between the yearly maximum and minimum daily temperatures.</p>
+    <p>Extending this logic to daily fluctuations, let's say that midnight is the coldest
+    time of day. Then we have T = T<sub>avg</sub> - Bcos(2&pi;H/24), where H is the
+    hour and B is the daily amplitude.</p>
+    <p>Combining these equations gives T = T<sub>avg</sub> - Acos(2&pi;D/365) - Bcos(2&pi;H/24).
+    An image of what this looks like is shown below.</p>
+    <img src="Graph.png" alt="Yearly temperature cycle" width="450px">
+    <p>The rest of the simulation is an oversimplification of the real world.
+    Giving values to the variables is less of a task of realism and more an issue
+    of balancing the game so that it isn't frustratingly difficult.</p>
+    <p>Click <span class="bigLink"><a href="simulation.html">HERE</a></span> to access the simulation.
+    <br>Click <span class="bigLink"><a href="bibliography.html">HERE</a></span> to see all the sources I used.
+    <br>Click <span class="bigLink"><a href="details.html">HERE</a></span> to get a more detailed look at the game's inner workings.
+    <br>Click <span class="bigLink"><a href="finalThoughts.html">HERE</a></span> to read my final thoughts on the game, after I finished making it.</p>
+    <footer></footer>
+  </body>
+</html>

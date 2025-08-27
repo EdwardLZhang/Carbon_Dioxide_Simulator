@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Simulation</title>
+    <link rel="stylesheet" href="CCBFinal.css">
+    <script type="text/javascript" src="CCBFinal.js">
+
+    </script>
+    <link rel="icon" href="Assets/Tree4.png">
+  </head>
+  <body id="sim">
+    <h1>Simulation</h1>
+    <div id="box">
+
+    </div>
+    <div id="inventory">
+      <p><img src="Assets/Wood.png" alt="Wood"> Wood: <span id="invWood">-</span></p>
+      <p><img src="Assets/Food.png" alt="Food"> Food: <span id="invFood">-</span></p>
+      <p><img src="Assets/TreeSeeds.png" alt="Tree Seeds"> Tree Seeds: <span id="invTreeSeeds">-</span></p>
+      <p><img src="Assets/WheatSeeds.png" alt="Wheat Seeds"> Wheat Seeds: <span id="invWheatSeeds">-</span></p>
+    </div>
+    <p>Note: the game plays best when the window is maximized!</p>
+    <p id="guide">Use WASD to move and arrow keys to change direction. Press I to open inventory. Press E to eat. Press F to create a fire. Press O to plant a tree and P to plant wheat. Press SPACE to harvest/destroy an object you are facing. Fires and movement release CO<sub>2</sub>, trees and wheat sequester it.</p>
+    <p><strong>Your actions are performed on the tile you are facing. Look at where the character is facing to see which tile will be affected.</strong></p>
+    <p>Current CO<sub>2</sub> concentration: <span id="co2ppm">-</span> ppm (Goal: below 280 ppm)
+    <br>Current average temperature: <span id="globalTemp">-</span> &deg;C
+    <br>Current ambient temperature: <span id="bodyTemp">-</span> &deg;C
+    <br>Current hunger level: <span id="hungerBar">-</span>
+    <br>Current hour of day: <span id="time">-</span>
+    <br>Current day of year: <span id="day">-</span></p>
+    <p><a href="index.html" id="back">Back</a></p>
+  </body>
+</html>

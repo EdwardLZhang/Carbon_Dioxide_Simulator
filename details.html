@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <title>Details</title>
+    <link rel="stylesheet" href="CCBFinal.css">
+    <script type="text/javascript" src="headerFooter.js">
+
+    </script>
+    <link rel="icon" href="Assets/Tree4.png">
+  </head>
+  <body>
+    <header>
+
+    </header>
+    <h1>Details</h1>
+    <p>Despite its seemingly simple nature, this simulation was annoyingly and frustratingly
+    difficult to make. The details of why it is that way are presented here. Note that the information
+    contained on this page is still a simplified description of the code itself.</p>
+    <h2>Variables</h2>
+    <p>I'm not going to even try to explain the display stuff. It has nothing to do
+    with climate change, and it would just be me nerding out about pixels.</p>
+    <p>Instead, I will only talk about the climate change-related variables. So things like
+    object arrays or collisions are useless info that you (the reader) probably do not care about.</p>
+    <h3>Atmosphere</h3>
+    <p>This is a simulation about carbon dioxide concentration, so it makes sense
+    to have a variable for carbon dioxide: <code>carbonDioxide</code>. On a similar note,
+    there's a variable <code>co2Init</code>, which exists solely as a constant used to
+    hold the initial CO<sub>2</sub> concentration.</p>
+    <p>There's also an <code>oxygen</code> variable, which is pretty inconsequential
+    and very rarely ever gets used, except for symbolic purposes.</p>
+    <p>Now comes a slew of variables used to control how much CO<sub>2</sub> and O<sub>2</sub>
+    gets exchanged for certain actions.</p>
+    <ol>
+      <li>First up are the breathing variables <code>exhaleCO2</code> and <code>inhaleO2</code>.
+      In reality these two variables would be pretty low and inconsequential, possibly
+      hovering between 0.004 and 0.04, but to quicken the game, both are set to 1.</li>
+      <li>Next are the burn variables <code>burnCO2</code> and <code>burnO2</code>.
+      Their real world values would definitely vary but might be around 0.1. In
+      this simulation, their values are 10.</li>
+      <li>For trees, there are <code>treeCO2</code> and <code>treeO2</code>, which were originally set
+      to 0.02, but were changed to 2 for demonstration purposes.</li>
+      <li>Finally, we have <code>wheatCO2</code> and <code>wheatO2</code>, which serve a similar function
+      to the tree variables, but are smaller because trees sequester more CO<sub>2</sub> than
+      wheat plants. These two variables were initially set to 0.01 but were changed to 1.</li>
+    </ol>
+    <h3>Human</h3>
+    <p>Humans get hungry, so there is a hunger meter called (very fittingly) <code>
+    hunger</code>. Associated with this are the variables <code>eat</code>, which controls
+    how much energy is gained through eating, and <code>hungerLoss</code>, which controls
+    how hungry the player gets from moving or performing actions.</p>
+    <p>There is also a <code>nearFire</code> variable, which will be important
+    once temperatures start to get calculated.</p>
+    <h3>Temperature</h3>
+    <p>Just like how we have a <code>co2Init</code>, we also have a <code>tInit</code>,
+     which just stores the initial temperature. I see no need to change this from
+    reality, so it's just equal to 13.9. All temperatures in this game are measured
+    in &deg;C.</p>
+    <p>There are two different temperatures that are tracked throughout the simulation.
+    Firstly, we have <code>globalTemp</code>, which gives the average global temperature,
+    which can be modeled easily using pretty simple math. The other temperature is <code>bodyTemp</code>,
+    which denotes the temperature that the player experiences, which is significantly more
+    complex to model than the global temperature.</p>
+    <p>Next up are <code>yearAmplitude</code> and <code>dayAmplitude</code>, both
+    of which vary the environment temperature over time. <code>yearAmplitude</code>
+    is set equal to 10, while <code>dayAmplitude</code> is set equal to 5. Both
+    of these values are fairly arbitrary but aren't too far off from reality.</p>
+    <p>To determine whether it it too hot or too cold for the player, the variables
+    <code>minTemp</code> and <code>maxTemp</code> store the minimum and maximum
+    temperatures that humans can tolerate. If you Google what these temperatures are,
+    you end up just finding a lot of toxic and unhelpful sarcasm that people think
+    is hilarious to post online, so I settled with the (fairly arbitrary) values of
+    4 at the lower end and 35 at the higher end.</p>
+    <p>Then we have <code>fireTemp</code>, which determines how much higher the
+    player's temperature gets by staying near a fire. Realistically this depends heavily
+    on how close to the fire the person is, but it would be anywhere from 10 to 30.
+    I settled on 25, because that makes the simulation more dramatic.</p>
+    <p>Finally, we have <code>tempMult</code>, which is the factor used to determine
+    <code>globalTemp</code>. According to Ellis (2013), <code>tempMult</code> should be set
+    to 1.66. However, that means the global temperature will barely change at all even
+    if CO<sub>2</sub> doubles, and the player won't notice anything. Since drama is
+    everything when demonstrating a program to some bored high schoolers in under a
+    minute, I decided to scale <code>tempMult</code> up to 30.</p>
+    <h3>Time</h3>
+    <p>The simulation is time based; doing things causes time to pass. Plants only
+    grow given time. CO<sub>2</sub> can only change with time. Time is of the essence.
+    There are two "time master" variables: <code>time</code> and <code>dt</code>.
+    <code>time</code> is the "ticker" of time in the game. All calculations are determined
+    by the master clock known as <code>time</code>. The <code>dt</code> variable gives
+    how much time elapses every time the player does an action. It is measured in hours; thus,
+    <code>time</code> is also measured in hours. For the purposes of the program, setting
+    <code>dt</code> equal to 1 worked perfectly fine.</p>
+    <p>To determine whether the player is either too hot or too cold, there is a variable called
+    <code>unsafeTime</code>, which can go up to <code>tempTime</code> before the player dies.
+    I set <code>tempTime</code> equal to 4, because the player should have around 3 turns of warning before
+    dying of some sort of temperature related issue.</p>
+    <p>The variables <code>treeGrowTime</code> and <code>wheatGrowTime</code> control how long
+    it takes trees and wheat to grow up one level, respectively. Although in reality
+    <code>treeGrowTime</code> should be at least 15000, it's set to 12 here for demonstration
+    purposes. Similarly, <code>wheatGrowTime</code> should be approximately 4000, but it's set to 7 in
+    this simulation. Note that trees are set to have 4 levels of growth after being planted,
+    while wheat only has 2.</p>
+    <h2>Formulas</h2>
+    <p>Every time that <code>time</code> increases, a series of steps happens. I will
+    go over the relevant formulas here.</p>
+    <ol>
+      <li>The program checks if the player is near a fire. If the player is near a
+      fire, <code>nearFire</code> is set to 1; otherwise, it is set to 0.</li>
+      <li>The program calculates <code>globalTemp</code> using the equation
+      <blockquote><code>globalTemp = tInit + tempMult * Math.log(carbonDioxide/co2Init)</code></blockquote>
+      This is directly from the equation provided in <a href="index.html">index</a>.</li>
+      <li>The program calculates <code>bodyTemp</code> with the following equation
+      (also provided in <a href="index.html">index</a>):
+      <blockquote><code>bodyTemp = globalTemp - yearAmplitude * Math.cos(2 * Math.PI * time / (annum * 24)) - dayAmplitude * Math.cos(2 * Math.PI * time / 24) + nearFire * fireTemp</code></blockquote>
+      where <code>annum</code> is simply equal to 365, the number of days in a year.</li>
+      <li>The program calculates whether or not <code>bodyTemp</code> is within the acceptable
+      range of <code>minTemp</code> to <code>maxTemp</code>. If it is not, <code>unsafeTime</code>
+      is incremented by <code>dt</code>; otherwise, <code>unsafeTime</code> is reset
+      to 0.</li>
+      <li>The program increases the age of each campfire and also increases the
+      <code>carbonDioxide</code> by <code>burnCO2</code> times the number of fires active.</li>
+      <li>The program increases the age of each tree and wheat plant, and decreases
+      <code>carbonDioxide</code> by <code>treeCO2</code> for each tree and <code>wheatCO2</code>
+      for each wheat plant.</li>
+      <li>The program checks if the player has died. If so, the game ends.</li>
+      <li>The program checks if the player has won. If so, the game ends.</li>
+    </ol>
+    <h2>Biology</h2>
+    <p>So what does this code do well, and what does it not?</p>
+    <h3>What it does</h3>
+    <p>This simulation is able to mathematically model the temperature of an environment
+    based on carbon dioxide concentration. It also somewhat models short-term sinks and sources
+    of carbon dioxide.</p>
+    <h3>What it doesn't do</h3>
+    <p>First of all, the code is missing climate details like the Milankovitch cycles.
+    Second, the code does not account for other gases, feedback loops, rain, or cloud cover.
+    Third, the code does not include everything that makes an ecosystem an ecosystem.
+    It's a program made by a high school junior with no experience developing simulations
+    in JavaScript; it's lacking in a lot of things. I made this code mainly to model
+    the relationship between carbon dioxide and temperature, and that works so I am happy.</p>
+    <h2>What makes the game hard?</h2>
+    <p>Ignoring the fact that I intentionally set the variables to values that make
+    the game play very fast and easy to win, with more realistic variables, the difficulty
+    starts to show itself. The player has to balance their own interest of staying alive
+    with decreasing CO<sub>2</sub> concentration. Lowering the atmospheric CO<sub>2</sub>
+    concentration decreases the temperature, which causes the player to become cold,
+    prompting the creation of more fires and an increase in atmospheric carbon dioxide.
+    Balancing actions and striving for energy efficiency is key to winning the game,
+    a set of principles that also applies to lowering emissions in the real world.
+    Winning the game becomes time consuming, just like how in the real world, fixing
+    the climate crisis takes years and decades to make progress.</p>
+    <footer></footer>
+  </body>
+</html>
